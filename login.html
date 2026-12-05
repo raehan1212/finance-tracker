@@ -100,11 +100,26 @@
             cursor: not-allowed;
         }
 
+        .forgot-password {
+            display: block;
+            margin: -5px 0 18px;
+            text-align: right;
+            color: #2563eb;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
         #pesan {
             margin-top: 18px;
             text-align: center;
             font-size: 14px;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
     </style>
 </head>
@@ -145,6 +160,10 @@
             required
         >
 
+        <a href="#" id="lupaPassword" class="forgot-password">
+            Lupa Password?
+        </a>
+
         <button type="submit" class="submit" id="tombolAuth">
             Login
         </button>
@@ -169,6 +188,9 @@
     const tabDaftar = document.getElementById("tabDaftar");
     const tombolAuth = document.getElementById("tombolAuth");
     const pesan = document.getElementById("pesan");
+    const lupaPassword = document.getElementById("lupaPassword");
+    const inputEmail = document.getElementById("email");
+    const inputPassword = document.getElementById("password");
 
     function ubahMode(modeBaru) {
         mode = modeBaru;
@@ -179,8 +201,10 @@
         tombolAuth.textContent =
             mode === "login" ? "Login" : "Buat Akun";
 
-        document.getElementById("password").autocomplete =
+        inputPassword.autocomplete =
             mode === "login" ? "current-password" : "new-password";
+
+        lupaPassword.hidden = mode !== "login";
 
         pesan.textContent = "";
     }
@@ -193,24 +217,69 @@
         ubahMode("daftar");
     });
 
+    lupaPassword.addEventListener("click", async function(event) {
+        event.preventDefault();
+
+        const email = inputEmail.value.trim();
+
+        if (!email) {
+            pesan.textContent =
+                "Masukkan email akun terlebih dahulu.";
+            inputEmail.focus();
+            return;
+        }
+
+        tombolAuth.disabled = true;
+        lupaPassword.style.pointerEvents = "none";
+        pesan.textContent = "Mengirim tautan pemulihan password...";
+
+        try {
+            const alamatReset = new URL(
+                "reset-password.html",
+                window.location.href
+            ).href;
+
+            const { error } =
+                await supabaseClient.auth.resetPasswordForEmail(email, {
+                    redirectTo: alamatReset
+                });
+
+            if (error) throw error;
+
+            pesan.textContent =
+                "Jika email terdaftar, tautan pemulihan akan dikirim. Silakan periksa kotak masuk email.";
+
+        } catch (error) {
+            pesan.textContent =
+                "Gagal mengirim permintaan: " + error.message;
+        } finally {
+            tombolAuth.disabled = false;
+            lupaPassword.style.pointerEvents = "auto";
+        }
+    });
+
     formAuth.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const email = document.getElementById("email").value.trim();
-        const password = document.getElementById("password").value;
+        const email = inputEmail.value.trim();
+        const password = inputPassword.value;
 
         tombolAuth.disabled = true;
         pesan.textContent = "Sedang memproses...";
 
         try {
             if (mode === "daftar") {
+                const alamatVerifikasi = new URL(
+                    "index.html",
+                    window.location.href
+                ).href;
+
                 const { data, error } =
                     await supabaseClient.auth.signUp({
                         email,
                         password,
                         options: {
-                            emailRedirectTo:
-                                window.location.origin + "/index.html"
+                            emailRedirectTo: alamatVerifikasi
                         }
                     });
 
@@ -233,7 +302,8 @@
 
                 if (error) throw error;
 
-                pesan.textContent = "Login berhasil. Membuka aplikasi...";
+                pesan.textContent =
+                    "Login berhasil. Membuka aplikasi...";
 
                 window.location.href = "index.html";
             }
