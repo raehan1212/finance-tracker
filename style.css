@@ -1620,3 +1620,331 @@ section {
         width: min(270px, calc(100vw - 30px));
     }
 }
+
+/* =========================================
+   FINTRACK - RESPONSIVE UPGRADE
+   Tambahkan di paling bawah style.css
+========================================= */
+
+/* Mencegah elemen melebar keluar layar */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.app-layout,
+.main-content,
+.page-content,
+.content-section {
+    min-width: 0;
+}
+
+/* Transisi dan interaksi */
+button,
+a,
+input,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .summary-grid,
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .welcome-banner {
+        padding: 28px;
+    }
+
+    .welcome-visual {
+        transform: scale(.85);
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .sidebar {
+        width: min(290px, 85vw);
+        padding: 23px 17px;
+        overflow-y: auto;
+    }
+
+    .main-content {
+        padding: 16px 14px 28px;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        min-height: 58px;
+        margin: -16px -14px 22px;
+        padding: 9px 14px;
+        background: rgba(8, 13, 27, .94);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 9px;
+    }
+
+    .mobile-menu {
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+    }
+
+    .profile-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .welcome-banner {
+        min-height: auto;
+        padding: 25px 22px;
+    }
+
+    .welcome-content {
+        max-width: 100%;
+    }
+
+    .welcome-banner p {
+        font-size: 12px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card,
+    .report-card {
+        padding: 19px;
+    }
+
+    .summary-top {
+        margin-bottom: 12px;
+    }
+
+    .summary-value {
+        font-size: clamp(21px, 6vw, 27px);
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .form-full {
+        grid-column: 1 / -1;
+    }
+
+    .form-group input,
+    .form-group select {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .budget-grid,
+    #daftarAnggaran {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-item {
+        padding: 18px;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-grid .form-group:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .filter-reset {
+        grid-column: 1 / -1;
+    }
+
+    .filter-reset button {
+        width: 100%;
+        min-height: 45px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .transaction-table {
+        min-width: 680px;
+    }
+
+    .transaction-table th,
+    .transaction-table td {
+        padding: 13px 12px;
+    }
+
+    .btn-edit,
+    .btn-delete,
+    .budget-edit,
+    .budget-delete {
+        min-height: 36px;
+        padding: 8px 11px;
+    }
+
+    .chart-container {
+        height: 290px;
+        padding: 5px;
+    }
+
+    .sync-panel {
+        padding: 13px;
+    }
+
+    .app-footer {
+        margin-top: 30px;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 13px 11px 24px;
+    }
+
+    .topbar {
+        margin: -13px -11px 20px;
+        padding: 8px 11px;
+    }
+
+    .breadcrumb {
+        font-size: 10px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .welcome-banner {
+        padding: 21px 18px;
+        border-radius: 18px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 24px;
+    }
+
+    .welcome-button {
+        min-height: 43px;
+    }
+
+    .summary-card {
+        border-radius: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-full {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-grid .form-group:first-child,
+    .filter-reset {
+        grid-column: auto;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+    }
+
+    .budget-item-header {
+        flex-wrap: wrap;
+    }
+
+    .budget-actions {
+        width: 100%;
+    }
+
+    .budget-actions button {
+        flex: 1;
+        min-height: 36px;
+    }
+
+    .report-download {
+        padding: 17px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .account-dropdown {
+        right: -3px;
+    }
+
+    .app-footer {
+        gap: 10px;
+    }
+}
+
+/* Mengurangi animasi jika pengguna memilihnya */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
