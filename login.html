@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11152e">
+
+    <title>Login - Finance Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            overflow-x: hidden;
+            position: relative;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(91, 75, 210, .55), transparent 40%),
+                radial-gradient(ellipse at 85% 15%, rgba(29, 130, 210, .45), transparent 38%),
+                radial-gradient(ellipse at 75% 90%, rgba(118, 55, 190, .40), transparent 42%),
+                linear-gradient(135deg, #10172f, #172448 48%, #101a35);
+            color: #fff;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(3px);
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -70px;
+            background: rgba(80, 130, 255, .13);
+        }
+
+        body::after {
+            width: 350px;
+            height: 350px;
+            bottom: -150px;
+            left: -100px;
+            background: rgba(151, 76, 255, .16);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            padding: 42px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border-radius: 25px;
+            background: rgba(17, 27, 55, .72);
+            border: 1px solid rgba(255, 255, 255, .14);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, .30),
+                inset 0 1px 0 rgba(255, 255, 255, .08);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            top: -140px;
+            right: -100px;
+            border-radius: 50%;
+            background: rgba(102, 110, 255, .22);
+            filter: blur(35px);
+            pointer-events: none;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .brand-logo {
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #6875ff, #8b5cf6, #22b8cf);
+            box-shadow: 0 10px 30px rgba(105, 104, 255, .35);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 35px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .brand h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: -.8px;
+        }
+
+        .brand h1 span {
+            color: #8e9bff;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 7px;
+            color: #91a2c4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab8d3;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 7px;
+            padding: 5px;
+            margin-bottom: 28px;
+            border-radius: 13px;
+            background: rgba(4, 12, 31, .45);
+            border: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            color: #9baaca;
+            font-weight: 700;
+            font-size: 14px;
+            background: transparent;
+            transition: .25s ease;
+        }
+
+        .tabs button.active {
+            color: white;
+            background: linear-gradient(110deg, #5969ed, #7959dc);
+            box-shadow: 0 5px 18px rgba(92, 94, 226, .28);
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #dce5f7;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid rgba(164, 184, 225, .18);
+            border-radius: 11px;
+            outline: none;
+            color: white;
+            background: rgba(5, 13, 32, .48);
+            font-size: 14px;
+            transition: .25s ease;
+        }
+
+        input::placeholder {
+            color: #7182a5;
+        }
+
+        input:focus {
+            border-color: #8190ff;
+            box-shadow: 0 0 0 3px rgba(105, 119, 255, .13);
+            background: rgba(7, 16, 39, .7);
+        }
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus {
+            -webkit-text-fill-color: white;
+            box-shadow: 0 0 0 1000px #182747 inset;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .forgot-password {
+            display: block;
+            margin: -4px 0 22px;
+            text-align: right;
+            color: #9caaff;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            color: #c0c8ff;
+            text-decoration: underline;
+        }
+
+        .submit {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(110deg, #5969ed, #8158e8, #398fdf);
+            box-shadow: 0 8px 25px rgba(93, 91, 226, .25);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(93, 91, 226, .38);
+            filter: brightness(1.1);
+        }
+
+        .submit:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .security-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            margin-top: 25px;
+            color: #8293b5;
+            font-size: 11px;
+        }
+
+        .security-note span {
+            color: #48d6a0;
+        }
+
+        #pesan {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: min(360px, calc(100% - 40px));
+        }
+
+        .notification-popup {
+            padding: 16px;
+            border-radius: 12px;
+            color: white;
+            background: #17233d;
+            border: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 10px 30px rgba(0,0,0,.3);
+            animation: notificationMasuk .3s ease;
+        }
+
+        .notification-popup.success {
+            border-left: 4px solid #16a34a;
+        }
+
+        .notification-popup.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .notification-popup.warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .notification-popup.info {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .notification-popup strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .notification-popup p {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        @keyframes notificationMasuk {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+
+            .container {
+                padding: 30px 23px;
+                border-radius: 21px;
+            }
+
+            .brand h1 {
+                font-size: 26px;
+            }
+
+            .notification-container {
+                top: 12px;
+                right: 12px;
+                width: calc(100% - 24px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        <div class="brand-logo">F</div>
+        <h1>Fin<span>Track</span></h1>
+        <small>PERSONAL FINANCE</small>
+    </div>
+
+    <p class="subtitle">
+        Kelola keuanganmu dengan lebih cerdas dan terencana.
+    </p>
+
+    <div class="tabs">
+        <button id="tabLogin" class="active" type="button">
+            Login
+        </button>
+
+        <button id="tabDaftar" type="button">
+            Daftar
+        </button>
+    </div>
+
+    <form id="formAuth">
+
+        <div class="form-group">
+            <label for="email">Alamat Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email kamu"
+                autocomplete="email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                minlength="8"
+                autocomplete="current-password"
+                required
+            >
+        </div>
+
+        <a href="#" id="lupaPassword" class="forgot-password">
+            Lupa Password?
+        </a>
+
+        <button type="submit" class="submit" id="tombolAuth">
+            Login
+        </button>
+
+    </form>
+
+    <p id="pesan" aria-live="polite"></p>
+
+    <div class="security-note">
+        <span>●</span>
+        Koneksi aman dan terlindungi oleh Supabase
+    </div>
+
+</div>
+
+<div id="notificationContainer"
+     class="notification-container"
+     aria-live="polite"
+     aria-atomic="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+    const supabaseClient = window.supabase.createClient(
+        window.SUPABASE_CONFIG.url,
+        window.SUPABASE_CONFIG.key
+    );
+
+    let mode = "login";
+
+    function tampilkanNotifikasi(pesanTeks, jenis = "info") {
+        const container = document.getElementById("notificationContainer");
+
+        const konfigurasi = {
+            success: { ikon: "✓", judul: "Berhasil" },
+            error: { ikon: "!", judul: "Terjadi Kesalahan" },
+            warning: { ikon: "⚠", judul: "Perhatian" },
+            info: { ikon: "i", judul: "Informasi" }
+        };
+
+        const config = konfigurasi[jenis] || konfigurasi.info;
+        const popup = document.createElement("div");
+
+        popup.className = `notification-popup ${jenis}`;
+
+        const judul = document.createElement("strong");
+        judul.textContent = `${config.ikon} ${config.judul}`;
+
+        const deskripsi = document.createElement("p");
+        deskripsi.textContent = pesanTeks;
+
+        popup.appendChild(judul);
+        popup.appendChild(deskripsi);
+        container.appendChild(popup);
+
+        setTimeout(() => {
+            popup.remove();
+        }, 4000);
+    }
+
+    const formAuth = document.getElementById("formAuth");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabDaftar = document.getElementById("tabDaftar");
+    const tombolAuth = document.getElementById("tombolAuth");
+    const pesan = document.getElementById("pesan");
+    const lupaPassword = document.getElementById("lupaPassword");
+    const inputEmail = document.getElementById("email");
+    const inputPassword = document.getElementById("password");
+
+    function ubahMode(modeBaru) {
+        mode = modeBaru;
+
+        tabLogin.classList.toggle("active", mode === "login");
+        tabDaftar.classList.toggle("active", mode === "daftar");
+
+        tombolAuth.textContent =
+            mode === "login" ? "Login" : "Buat Akun";
+
+        inputPassword.autocomplete =
+            mode === "login" ? "current-password" : "new-password";
+
+        lupaPassword.hidden = mode !== "login";
+
+        pesan.textContent = "";
+    }
+
+    tabLogin.addEventListener("click", () => {
+        ubahMode("login");
+    });
+
+    tabDaftar.addEventListener("click", () => {
+        ubahMode("daftar");
+    });
+
+    lupaPassword.addEventListener("click", async function(event) {
+        event.preventDefault();
+
+        const email = inputEmail.value.trim();
+
+        if (!email) {
+            tampilkanNotifikasi(
+                "Masukkan email akun terlebih dahulu.",
+                "warning"
+            );
+            inputEmail.focus();
+            return;
+        }
+
+        tombolAuth.disabled = true;
+        lupaPassword.style.pointerEvents = "none";
+        pesan.textContent = "";
+
+        tampilkanNotifikasi(
+            "Sedang mengirim tautan pemulihan password...",
+            "info"
+        );
+
+        try {
+            const alamatReset = new URL(
+                "reset-password.html",
+                window.location.href
+            ).href;
+
+            const { error } =
+                await supabaseClient.auth.resetPasswordForEmail(email, {
+                    redirectTo: alamatReset
+                });
+
+            if (error) throw error;
+
+            tampilkanNotifikasi(
+                "Jika email terdaftar, tautan pemulihan akan dikirim. Silakan periksa kotak masuk email.",
+                "success"
+            );
+
+        } catch (error) {
+            tampilkanNotifikasi(
+                "Gagal mengirim permintaan: " + error.message,
+                "error"
+            );
+        } finally {
+            tombolAuth.disabled = false;
+            lupaPassword.style.pointerEvents = "auto";
+        }
+    });
+
+    formAuth.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = inputEmail.value.trim();
+        const password = inputPassword.value;
+
+        tombolAuth.disabled = true;
+        pesan.textContent = "";
+
+        tampilkanNotifikasi(
+            mode === "login"
+                ? "Sedang memproses login..."
+                : "Sedang membuat akun...",
+            "info"
+        );
+
+        try {
+            if (mode === "daftar") {
+                const alamatVerifikasi = new URL(
+                    "index.html",
+                    window.location.href
+                ).href;
+
+                const { data, error } =
+                    await supabaseClient.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            emailRedirectTo: alamatVerifikasi
+                        }
+                    });
+
+                if (error) throw error;
+
+                if (data.session) {
+                    tampilkanNotifikasi(
+                        "Akun berhasil dibuat. Silakan login.",
+                        "success"
+                    );
+                } else {
+                    tampilkanNotifikasi(
+                        "Pendaftaran berhasil. Periksa email untuk verifikasi akun.",
+                        "success"
+                    );
+                }
+
+            } else {
+                const { error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+
+                if (error) throw error;
+
+                tampilkanNotifikasi(
+                    "Login berhasil. Membuka aplikasi...",
+                    "success"
+                );
+
+                window.location.href = "index.html";
+            }
+
+        } catch (error) {
+            tampilkanNotifikasi(
+                error.message,
+                "error"
+            );
+        } finally {
+            tombolAuth.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>
