@@ -1986,6 +1986,16 @@ semuaNavLink.forEach(link => {
         history.replaceState(null, "", `#${namaSection}`);
     });
 });
+// Navigasi awal berdasarkan URL
+document.addEventListener("DOMContentLoaded", function() {
+    const sectionAwal = window.location.hash.replace("#", "");
+
+    if (sectionAwal && document.getElementById(sectionAwal)) {
+        bukaSection(sectionAwal);
+    } else {
+        bukaSection("dashboard");
+    }
+});
 
 
 /* =========================================

@@ -62,6 +62,7 @@ button {
 
 /* SIDEBAR */
 
+
 .sidebar {
     width: 255px;
     height: 100vh;
@@ -70,10 +71,11 @@ button {
     z-index: 100;
     display: flex;
     flex-direction: column;
-    padding: 28px 19px;
+    padding: 20px 19px;
     background: rgba(10,18,36,.96);
     border-right: 1px solid var(--border);
     backdrop-filter: blur(22px);
+    overflow-y: auto;
     transition: transform .3s ease;
 }
 
@@ -81,12 +83,13 @@ button {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 0 0 45px 7px;
+    margin: 0 0 25px 7px;
+    flex-shrink: 0;
 }
 
 .brand-logo {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     display: grid;
     place-items: center;
     border-radius: 14px;
@@ -119,30 +122,45 @@ button {
 }
 
 .sidebar-label {
-    margin: 0 0 13px 11px;
+    margin: 0 0 9px 11px;
     color: #687895;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.7px;
+    flex-shrink: 0;
 }
 
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 4px;
+    overflow-y: auto;
+    min-height: 0;
+    padding-right: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .3);
+    border-radius: 10px;
 }
 
 .nav-link {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 12px 14px;
+    padding: 9px 14px;
     border: 1px solid transparent;
     border-radius: 12px;
     color: var(--muted);
     text-decoration: none;
     font-weight: 600;
+    font-size: 14px;
     transition: .25s ease;
+    flex-shrink: 0;
 }
 
 .nav-link:hover,
@@ -160,11 +178,14 @@ button {
     width: 22px;
     text-align: center;
     font-size: 18px;
+    flex-shrink: 0;
 }
 
 .sidebar-spacer {
     flex: 1;
+    min-height: 10px;
 }
+
 
 .sidebar-info {
     display: flex;
@@ -1454,7 +1475,35 @@ section {
 
 /* RESPONSIVE MOBILE */
 
-@media (max-width: 760px) {
+
+    .breadcrumb {
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .topbar {
+        gap: 8px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .welcome-banner {
+        padding: 21px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .welcome-visual {
+        display: none;
+    }
+
+    .panel {
+        padding: 18px;
+    }@media (max-width: 760px) {
     .sidebar {
         width: 270px;
         height: 100vh;
@@ -1540,34 +1589,6 @@ section {
         padding: 15px 12px 25px;
     }
 
-    .breadcrumb {
-        font-size: 10px;
-        gap: 6px;
-    }
-
-    .topbar {
-        gap: 8px;
-    }
-
-    .page-heading h1 {
-        font-size: 25px;
-    }
-
-    .welcome-banner {
-        padding: 21px;
-    }
-
-    .welcome-banner h1 {
-        font-size: 25px;
-    }
-
-    .welcome-visual {
-        display: none;
-    }
-
-    .panel {
-        padding: 18px;
-    }
 
     .form-grid {
         grid-template-columns: 1fr;
@@ -2113,5 +2134,947 @@ select:focus-visible {
 
     .notification-popup {
         padding: 14px 38px 18px 13px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE IMPROVEMENT
+========================================= */
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        width: min(290px, 85vw);
+        height: 100dvh;
+        overflow-y: auto;
+        z-index: 1000;
+    }
+
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .page-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .content-section {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .panel {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .summary-grid,
+    .quick-grid,
+    .budget-grid,
+    .report-grid {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .welcome-banner {
+        overflow: hidden;
+    }
+
+    .table-container,
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .chart-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main-content {
+        padding: 14px 12px 25px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .welcome-banner {
+        padding: 20px;
+        min-height: 190px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .nav-link {
+        padding: 10px 13px;
+    }
+}
+
+/* =========================================
+   FINANCE TRACKER - MOBILE DASHBOARD
+========================================= */
+
+@media (max-width: 760px) {
+
+    .welcome-banner {
+        position: relative;
+        min-height: 210px;
+        padding: 23px 20px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+    }
+
+    .welcome-content {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+    }
+
+    .welcome-tag {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .welcome-content h1 {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.25;
+    }
+
+    .welcome-content p {
+        font-size: 12px;
+        line-height: 1.7;
+        max-width: 280px;
+    }
+
+    .welcome-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 16px;
+        font-size: 12px;
+    }
+
+    .welcome-visual {
+        position: absolute;
+        right: -25px;
+        bottom: -20px;
+        opacity: .35;
+        pointer-events: none;
+    }
+
+    .section-heading {
+        margin-top: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .summary-card {
+        min-width: 0;
+        padding: 19px;
+        border-radius: 17px;
+    }
+
+    .summary-value {
+        font-size: clamp(22px, 6vw, 29px);
+        overflow-wrap: anywhere;
+    }
+
+    .summary-label {
+        font-size: 10px;
+    }
+
+    .summary-bottom {
+        font-size: 11px;
+    }
+
+    .sync-panel {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .sync-panel-left {
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .sync-panel-left strong {
+        font-size: 12px;
+    }
+
+    .sync-panel-left p {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .welcome-banner {
+        min-height: 195px;
+        padding: 19px 16px;
+    }
+
+    .welcome-content h1 {
+        font-size: 23px;
+    }
+
+    .welcome-content p {
+        font-size: 11px;
+        max-width: 240px;
+    }
+
+    .summary-card {
+        padding: 17px;
+    }
+
+    .summary-value {
+        font-size: 23px;
+    }
+
+    .sync-panel {
+        padding: 13px;
+    }
+}
+
+/* =========================================
+   TRANSACTION FORM - MOBILE UI
+========================================= */
+
+.transaction-form-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.transaction-form-panel .panel-heading {
+    margin-bottom: 24px;
+}
+
+.transaction-form-panel .panel-heading h2 {
+    font-size: 19px;
+}
+
+.transaction-form-panel .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.transaction-form-panel .form-full {
+    grid-column: 1 / -1;
+}
+
+.transaction-form-panel .form-group {
+    min-width: 0;
+}
+
+.transaction-form-panel .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.transaction-form-panel .form-group input,
+.transaction-form-panel .form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    font-size: 14px;
+}
+
+.transaction-form-panel .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.transaction-form-panel .form-actions button {
+    min-height: 45px;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+
+    .transaction-form-panel {
+        padding: 20px;
+    }
+
+    .transaction-form-panel .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .transaction-form-panel .form-full {
+        grid-column: auto;
+    }
+
+    .transaction-form-panel .form-group input,
+    .transaction-form-panel .form-group select {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    .transaction-form-panel .form-actions {
+        flex-direction: column;
+    }
+
+    .transaction-form-panel .form-actions button {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .transaction-form-panel {
+        padding: 16px;
+    }
+
+    .transaction-form-panel .panel-heading {
+        margin-bottom: 20px;
+    }
+
+    .transaction-form-panel .panel-heading h2 {
+        font-size: 17px;
+    }
+
+    .transaction-form-panel .form-grid {
+        gap: 15px;
+    }
+
+    .transaction-form-panel .form-actions {
+        margin-top: 20px;
+    }
+}
+
+/* =========================================
+   TRANSACTION HISTORY - MODERN UI
+========================================= */
+
+.history-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.history-heading .btn-export {
+    white-space: nowrap;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(140px, 1fr)) auto;
+    align-items: end;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.filter-grid .form-group {
+    min-width: 0;
+}
+
+.filter-grid input,
+.filter-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+.filter-reset button {
+    min-height: 44px;
+    padding: 10px 16px;
+    white-space: nowrap;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 13px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.transaction-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.transaction-table th,
+.transaction-table td {
+    padding: 15px 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.transaction-table th {
+    font-size: 11px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.transaction-table td {
+    font-size: 13px;
+}
+
+.transaction-table tbody tr {
+    transition: background .2s ease;
+}
+
+.transaction-table tbody tr:hover {
+    background: rgba(79,140,255,.06);
+}
+
+.transaction-table .empty {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+@media (max-width: 760px) {
+
+    .history-panel {
+        padding: 18px;
+    }
+
+    .history-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .history-heading .btn-export {
+        width: 100%;
+        min-height: 45px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin: 20px 0;
+    }
+
+    .filter-reset button {
+        width: 100%;
+    }
+
+    .table-wrapper {
+        margin-top: 15px;
+    }
+
+    .transaction-table {
+        min-width: 750px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .history-panel {
+        padding: 15px;
+    }
+
+    .history-heading h2 {
+        font-size: 17px;
+    }
+
+    .filter-grid {
+        gap: 12px;
+    }
+
+    .transaction-table th,
+    .transaction-table td {
+        padding: 13px 11px;
+    }
+}
+
+/* =========================================
+   BUDGET MANAGEMENT - MODERN UI
+========================================= */
+
+#anggaran > .panel {
+    width: 100%;
+    min-width: 0;
+}
+
+#anggaran .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#anggaran .form-group {
+    min-width: 0;
+}
+
+#anggaran .form-group input,
+#anggaran .form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: 11px;
+}
+
+#anggaran .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#anggaran .form-actions button {
+    min-height: 45px;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-weight: 700;
+}
+
+#anggaran .section-heading-spaced {
+    margin-top: 32px;
+    margin-bottom: 20px;
+}
+
+#daftarAnggaran {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+#daftarAnggaran > * {
+    min-width: 0;
+}
+
+#daftarAnggaran .budget-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 16px;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+    #anggaran > .panel {
+        padding: 20px;
+    }
+
+    #anggaran .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #anggaran .form-actions {
+        flex-direction: column;
+    }
+
+    #anggaran .form-actions button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    #daftarAnggaran {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #anggaran .section-heading-spaced {
+        margin-top: 26px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    #anggaran > .panel {
+        padding: 16px;
+    }
+
+    #anggaran .panel-heading h2 {
+        font-size: 17px;
+    }
+
+    #anggaran .form-grid {
+        gap: 14px;
+    }
+
+    #daftarAnggaran {
+        gap: 13px;
+    }
+}
+
+/* =========================================
+   FINANCIAL REPORT - MODERN UI
+========================================= */
+
+.report-filter-panel {
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.report-filter-panel .form-group {
+    max-width: 350px;
+}
+
+.report-filter-panel input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: 11px;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.report-card {
+    min-width: 0;
+    padding: 23px;
+    border-radius: 17px;
+}
+
+.report-card-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.report-card small {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+}
+
+.report-card h2 {
+    font-size: clamp(18px, 2vw, 25px);
+    overflow-wrap: anywhere;
+}
+
+.largest-category-panel {
+    margin-bottom: 24px;
+}
+
+.largest-category-panel #kategoriTerbesar {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.report-download {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 23px;
+    border-radius: 16px;
+}
+
+.report-download h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.report-download p {
+    font-size: 12px;
+}
+
+.report-download button {
+    min-height: 45px;
+    padding: 12px 20px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FINANCIAL ANALYTICS
+========================================= */
+
+.chart-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.chart-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chart-live-indicator {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 360px;
+    margin: 20px auto;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+.chart-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+/* =========================================
+   MOBILE REPORT
+========================================= */
+
+@media (max-width: 760px) {
+
+    .report-filter-panel {
+        padding: 18px;
+    }
+
+    .report-filter-panel .form-group {
+        max-width: 100%;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .report-card {
+        padding: 20px;
+    }
+
+    .report-card h2 {
+        font-size: 23px;
+    }
+
+    .report-download {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .report-download button {
+        width: 100%;
+    }
+
+    .chart-panel {
+        padding: 18px;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+
+    .chart-note {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .report-filter-panel {
+        padding: 15px;
+    }
+
+    .report-card {
+        padding: 17px;
+    }
+
+    .report-card h2 {
+        font-size: 21px;
+    }
+
+    .report-download {
+        padding: 16px;
+    }
+
+    .chart-panel {
+        padding: 15px;
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+}
+
+/* =========================================
+   ABOUT FINANCE TRACKER
+========================================= */
+
+#tentang > .panel {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+}
+
+#tentang .panel-heading {
+    margin-bottom: 18px;
+}
+
+#tentang .panel-heading h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+#tentang .panel > p {
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+#tentang .panel > h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+#tentang .panel ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding: 0;
+    list-style: none;
+}
+
+#tentang .panel ul li {
+    position: relative;
+    min-width: 0;
+    padding: 14px 15px 14px 38px;
+    border-radius: 11px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#tentang .panel ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 14px;
+    top: 13px;
+    font-weight: 800;
+}
+
+#tentang .panel > p strong {
+    display: inline-block;
+    min-width: 105px;
+}
+
+/* =========================================
+   ABOUT - MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+
+    #tentang > .panel {
+        padding: 20px;
+        margin-bottom: 16px;
+    }
+
+    #tentang .panel-heading h2 {
+        font-size: 20px;
+    }
+
+    #tentang .panel > p {
+        font-size: 13px;
+    }
+
+    #tentang .panel ul {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #tentang .panel ul li {
+        padding: 13px 14px 13px 37px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #tentang > .panel {
+        padding: 16px;
+    }
+
+    #tentang .panel-heading h2 {
+        font-size: 18px;
+    }
+
+    #tentang .panel > h2 {
+        font-size: 17px;
+    }
+
+    #tentang .panel > p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    #tentang .panel ul li {
+        font-size: 12px;
+    }
+
+    #tentang .panel > p strong {
+        min-width: 90px;
     }
 }
