@@ -23,6 +23,7 @@
         body {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             padding: 25px;
@@ -61,12 +62,17 @@
             background: rgba(151, 76, 255, .16);
         }
 
-        .container {
+        .login-wrapper {
             width: 100%;
             max-width: 460px;
-            padding: 42px;
             position: relative;
             z-index: 1;
+        }
+
+        .container {
+            width: 100%;
+            padding: 42px;
+            position: relative;
             overflow: hidden;
             border-radius: 25px;
             background: rgba(17, 27, 55, .72);
@@ -262,6 +268,7 @@
             margin-top: 25px;
             color: #8293b5;
             font-size: 11px;
+            text-align: center;
         }
 
         .security-note span {
@@ -274,6 +281,34 @@
             font-size: 13px;
             line-height: 1.5;
             overflow-wrap: anywhere;
+        }
+
+        .privacy-footer {
+            width: 100%;
+            margin: 17px 0 0;
+            padding: 15px 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, .10);
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.8;
+            color: #91a2c4;
+        }
+
+        .privacy-footer span {
+            display: block;
+        }
+
+        .privacy-footer a {
+            display: block;
+            margin-top: 3px;
+            color: #8e9bff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .privacy-footer a:hover {
+            color: #c0c8ff;
+            text-decoration: underline;
         }
 
         .notification-container {
@@ -336,6 +371,16 @@
             }
         }
 
+        /* TAMPILAN LAPTOP */
+        @media (min-width: 1024px) {
+            body {
+                justify-content: flex-start;
+                padding-left: 12%;
+                padding-right: 25px;
+            }
+        }
+
+        /* TAMPILAN HP */
         @media (max-width: 480px) {
             body {
                 padding: 16px;
@@ -361,68 +406,77 @@
 
 <body>
 
-<div class="container">
+<div class="login-wrapper">
 
-    <div class="brand">
-        <div class="brand-logo">F</div>
-        <h1>Fin<span>Track</span></h1>
-        <small>PERSONAL FINANCE</small>
-    </div>
+    <div class="container">
 
-    <p class="subtitle">
-        Kelola keuanganmu dengan lebih cerdas dan terencana.
-    </p>
-
-    <div class="tabs">
-        <button id="tabLogin" class="active" type="button">
-            Login
-        </button>
-
-        <button id="tabDaftar" type="button">
-            Daftar
-        </button>
-    </div>
-
-    <form id="formAuth">
-
-        <div class="form-group">
-            <label for="email">Alamat Email</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Masukkan email kamu"
-                autocomplete="email"
-                required
-            >
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <h1>Fin<span>Track</span></h1>
+            <small>PERSONAL FINANCE</small>
         </div>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Masukkan password"
-                minlength="8"
-                autocomplete="current-password"
-                required
-            >
+        <p class="subtitle">
+            Kelola keuanganmu dengan lebih cerdas dan terencana.
+        </p>
+
+        <div class="tabs">
+            <button id="tabLogin" class="active" type="button">
+                Login
+            </button>
+
+            <button id="tabDaftar" type="button">
+                Daftar
+            </button>
         </div>
 
-        <a href="#" id="lupaPassword" class="forgot-password">
-            Lupa Password?
-        </a>
+        <form id="formAuth">
 
-        <button type="submit" class="submit" id="tombolAuth">
-            Login
-        </button>
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email kamu"
+                    autocomplete="email"
+                    required
+                >
+            </div>
 
-    </form>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    minlength="8"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
 
-    <p id="pesan" aria-live="polite"></p>
+            <a href="#" id="lupaPassword" class="forgot-password">
+                Lupa Password?
+            </a>
 
-    <div class="security-note">
-        <span>●</span>
-        Koneksi aman dan terlindungi oleh Supabase
+            <button type="submit" class="submit" id="tombolAuth">
+                Login
+            </button>
+
+        </form>
+
+        <p id="pesan" aria-live="polite"></p>
+
+        <div class="security-note">
+            <span>●</span>
+            Koneksi aman dan terlindungi oleh Supabase
+        </div>
+
+    </div>
+
+    <div class="privacy-footer">
+        <span>Dengan menggunakan Finance Tracker, Anda dapat membaca</span>
+        <a href="privacy-policy.html">Kebijakan Privasi</a>
     </div>
 
 </div>
@@ -577,8 +631,9 @@
 
         try {
             if (mode === "daftar") {
-              const alamatVerifikasi =
-    "https://raehan1212.github.io/finance-tracker/index.html";
+                const alamatVerifikasi =
+                    "https://raehan1212.github.io/finance-tracker/index.html";
+
                 const { data, error } =
                     await supabaseClient.auth.signUp({
                         email,

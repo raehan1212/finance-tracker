@@ -3078,3 +3078,36 @@ select:focus-visible {
         min-width: 90px;
     }
 }
+/* PRIVACY FOOTER LOGIN */
+.privacy-footer {
+    width: 100%;
+    text-align: center;
+    margin: 24px auto 12px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #94a3b8;
+}
+
+.privacy-footer a {
+    display: inline-block;
+    margin-left: 4px;
+    color: #16a34a;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.privacy-footer a:hover {
+    color: #22c55e;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .privacy-footer {
+        margin-top: 18px;
+        padding-top: 15px;
+        font-size: 11px;
+    }
+}
