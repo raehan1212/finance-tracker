@@ -632,7 +632,7 @@
         try {
             if (mode === "daftar") {
                 const alamatVerifikasi =
-                    "https://raehan1212.github.io/finance-tracker/index.html";
+    "https://raehan1212.github.io/finance-tracker/dashboard.html";
 
                 const { data, error } =
                     await supabaseClient.auth.signUp({
@@ -671,7 +671,7 @@
                     "success"
                 );
 
-                window.location.href = "index.html";
+                window.location.href = "dashboard.html";
             }
 
         } catch (error) {

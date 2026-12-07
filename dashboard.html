@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+
+    <title>Finance Tracker - Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <span>F</span>
+            </div>
+            <div class="brand-text">
+                <h2>Fin<span>Track</span></h2>
+                <small>PERSONAL FINANCE</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#transaksi" class="nav-link" data-section="transaksi">
+                <span class="nav-icon">⇄</span>
+                <span>Transaksi</span>
+            </a>
+
+            <a href="#anggaran" class="nav-link" data-section="anggaran">
+                <span class="nav-icon">◫</span>
+                <span>Anggaran</span>
+            </a>
+
+            <a href="#laporan" class="nav-link" data-section="laporan">
+                <span class="nav-icon">▤</span>
+                <span>Laporan</span>
+            </a>
+
+            <a href="#grafik" class="nav-link" data-section="grafik">
+                <span class="nav-icon">◒</span>
+                <span>Analisis Keuangan</span>
+            </a>
+
+            <a href="#riwayat" class="nav-link" data-section="riwayat">
+                <span class="nav-icon">◷</span>
+                <span>Riwayat</span>
+            </a>
+            <a href="#tentang" class="nav-link" data-section="tentang">
+    <span class="nav-icon">ⓘ</span>
+    <span>Tentang Aplikasi</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-info">
+            <div class="sidebar-info-icon">✦</div>
+            <div>
+                <strong>Smart Finance</strong>
+                <p>Kelola keuangan lebih cerdas.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="connection-dot"></span>
+            <span>Supabase Connected</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Buka menu">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <strong id="breadcrumbTitle">Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-date">
+                    <span>◷</span>
+                    <span id="tanggalHariIni">Hari ini</span>
+                </div>
+
+                <!-- ACCOUNT MENU -->
+                <div class="account-wrapper" id="accountWrapper">
+
+                    <button
+                        type="button"
+                        class="account-button"
+                        id="accountButton"
+                        aria-expanded="false"
+                        aria-label="Menu akun"
+                    >
+                        <div class="profile-avatar" id="profileAvatar">FT</div>
+
+                        <div class="account-info">
+                            <strong id="profileName">Akun Saya</strong>
+                            <small id="profileEmail">Memuat akun...</small>
+                        </div>
+
+                        <span class="account-chevron">⌄</span>
+                    </button>
+
+                    <div class="account-dropdown" id="accountDropdown" hidden>
+
+                        <div class="dropdown-user">
+                            <div class="profile-avatar dropdown-avatar" id="dropdownAvatar">FT</div>
+                            <div>
+                                <strong id="dropdownName">Akun Saya</strong>
+                                <small id="dropdownEmail">Memuat akun...</small>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-divider"></div>
+
+                        <div class="dropdown-status">
+                            <span class="connection-dot"></span>
+                            Akun terhubung
+                        </div>
+
+                        <button type="button" class="logout-button" id="logoutButton">
+                            <span>⇥</span>
+                            Keluar dari akun
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="content-section active">
+
+                <div class="welcome-banner">
+
+                    <div class="welcome-content">
+                        <div class="welcome-tag">
+                            <span class="welcome-tag-dot"></span>
+                            FINANCIAL OVERVIEW
+                        </div>
+
+                        <h1>Kelola Keuangan,<br><span>Bangun Masa Depan.</span></h1>
+
+                        <p>
+                            Pantau pemasukan, pengeluaran, dan anggaranmu
+                            dalam satu dashboard yang lebih cerdas.
+                        </p>
+
+                        <a href="#transaksi" class="welcome-button" data-section="transaksi">
+                            + Tambah Transaksi
+                        </a>
+                    </div>
+
+                    <div class="welcome-visual">
+                        <div class="visual-orbit orbit-one"></div>
+                        <div class="visual-orbit orbit-two"></div>
+                        <div class="visual-core">
+                            <span>₿</span>
+                        </div>
+                        <div class="visual-float float-one">↗</div>
+                        <div class="visual-float float-two">✦</div>
+                    </div>
+
+                    <div class="banner-glow"></div>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">OVERVIEW</span>
+                        <h2>Ringkasan Keuangan</h2>
+                        <p>Kondisi keuangan secara keseluruhan.</p>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+
+                    <article class="summary-card balance-card">
+                        <div class="summary-top">
+                            <div class="summary-icon">◈</div>
+                            <span class="summary-label">TOTAL SALDO</span>
+                        </div>
+                        <div class="summary-value" id="saldo">Rp 0</div>
+                        <div class="summary-bottom">
+                            <span class="summary-indicator">●</span>
+                            <span>Saldo keseluruhan</span>
+                        </div>
+                        <div class="summary-decoration"></div>
+                    </article>
+
+                    <article class="summary-card income-card">
+                        <div class="summary-top">
+                            <div class="summary-icon">↙</div>
+                            <span class="summary-label">TOTAL PEMASUKAN</span>
+                        </div>
+                        <div class="summary-value" id="pemasukan">Rp 0</div>
+                        <div class="summary-bottom">
+                            <span class="summary-indicator">●</span>
+                            <span>Akumulasi pemasukan</span>
+                        </div>
+                        <div class="summary-decoration"></div>
+                    </article>
+
+                    <article class="summary-card expense-card">
+                        <div class="summary-top">
+                            <div class="summary-icon">↗</div>
+                            <span class="summary-label">TOTAL PENGELUARAN</span>
+                        </div>
+                        <div class="summary-value" id="pengeluaran">Rp 0</div>
+                        <div class="summary-bottom">
+                            <span class="summary-indicator">●</span>
+                            <span>Akumulasi pengeluaran</span>
+                        </div>
+                        <div class="summary-decoration"></div>
+                    </article>
+
+                </div>
+
+
+                <!-- SYNC STATUS -->
+                <div class="sync-panel" id="syncStatus">
+                    <div class="sync-panel-left">
+                        <div class="sync-icon">☁</div>
+                        <div>
+                            <strong id="syncText">Menyinkronkan...</strong>
+                            <p id="syncDetail">Menghubungkan ke Supabase...</p>
+                        </div>
+                    </div>
+                    <span class="sync-secure">● SECURE CONNECTION</span>
+                </div>
+
+
+                <!-- QUICK ACCESS -->
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">QUICK ACCESS</span>
+                        <h2>Akses Cepat</h2>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+
+                    <a href="#transaksi" class="quick-card" data-section="transaksi">
+                        <span class="quick-icon quick-blue">＋</span>
+                        <span>
+                            <strong>Transaksi Baru</strong>
+                            <small>Catat pemasukan atau pengeluaran</small>
+                        </span>
+                        <span class="quick-arrow">↗</span>
+                    </a>
+
+                    <a href="#anggaran" class="quick-card" data-section="anggaran">
+                        <span class="quick-icon quick-purple">◫</span>
+                        <span>
+                            <strong>Atur Anggaran</strong>
+                            <small>Kelola batas pengeluaran bulanan</small>
+                        </span>
+                        <span class="quick-arrow">↗</span>
+                    </a>
+
+                    <a href="#laporan" class="quick-card" data-section="laporan">
+                        <span class="quick-icon quick-green">▤</span>
+                        <span>
+                            <strong>Lihat Laporan</strong>
+                            <small>Analisis kondisi keuangan</small>
+                        </span>
+                        <span class="quick-arrow">↗</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSAKSI -->
+            <section id="transaksi" class="content-section">
+
+                <div class="page-heading">
+                    <span class="section-eyebrow">TRANSACTION MANAGEMENT</span>
+                    <h1>Kelola Transaksi</h1>
+                    <p>Catat setiap aktivitas keuangan dengan mudah.</p>
+                </div>
+
+                <div class="panel transaction-form-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Tambah Transaksi</h2>
+                            <p>Masukkan informasi transaksi kamu.</p>
+                        </div>
+                        <div class="panel-heading-icon">＋</div>
+                    </div>
+
+                    <form id="formTransaksi">
+
+                        <div class="form-grid">
+
+                            <div class="form-group form-full">
+                                <label for="nama">Nama Transaksi</label>
+                                <input
+                                    type="text"
+                                    id="nama"
+                                    placeholder="Contoh: Gaji bulanan, makan, transportasi"
+                                    maxlength="120"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jumlah">Jumlah (Rupiah)</label>
+                                <input
+                                    type="text"
+                                    id="jumlah"
+                                    placeholder="Contoh: 500.000"
+                                    inputmode="numeric"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jenis">Jenis Transaksi</label>
+                                <select id="jenis" required>
+                                    <option value="pemasukan">Pemasukan</option>
+                                    <option value="pengeluaran">Pengeluaran</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kategori">Kategori</label>
+                                <select id="kategori" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="Gaji">Gaji</option>
+                                    <option value="Bisnis">Bisnis</option>
+                                    <option value="Investasi">Investasi</option>
+                                    <option value="Makanan">Makanan</option>
+                                    <option value="Transportasi">Transportasi</option>
+                                    <option value="Belanja">Belanja</option>
+                                    <option value="Pendidikan">Pendidikan</option>
+                                    <option value="Tagihan">Tagihan</option>
+                                    <option value="Hiburan">Hiburan</option>
+                                    <option value="Kesehatan">Kesehatan</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tanggal">Tanggal Transaksi</label>
+                                <input type="date" id="tanggal" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="tombolSimpan" class="btn-primary">
+                                + Simpan Transaksi
+                            </button>
+
+                            <button type="button" id="batalEdit" class="btn-secondary" hidden>
+                                Batal Edit
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANGGARAN -->
+            <section id="anggaran" class="content-section">
+
+                <div class="page-heading">
+                    <span class="section-eyebrow">BUDGET PLANNING</span>
+                    <h1>Anggaran Bulanan</h1>
+                    <p>Rencanakan pengeluaran agar keuangan lebih terkontrol.</p>
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Buat Anggaran</h2>
+                            <p>Tentukan batas anggaran berdasarkan kategori.</p>
+                        </div>
+                        <div class="panel-heading-icon purple-icon">◫</div>
+                    </div>
+
+                    <form id="formAnggaran">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="bulanAnggaran">Periode Anggaran</label>
+                                <input type="month" id="bulanAnggaran" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kategoriAnggaran">Kategori</label>
+                                <select id="kategoriAnggaran" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="Makanan">Makanan</option>
+                                    <option value="Transportasi">Transportasi</option>
+                                    <option value="Belanja">Belanja</option>
+                                    <option value="Pendidikan">Pendidikan</option>
+                                    <option value="Tagihan">Tagihan</option>
+                                    <option value="Hiburan">Hiburan</option>
+                                    <option value="Kesehatan">Kesehatan</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jumlahAnggaran">Jumlah Anggaran (Rupiah)</label>
+                                <input
+                                    type="text"
+                                    id="jumlahAnggaran"
+                                    placeholder="Contoh: 1.000.000"
+                                    inputmode="numeric"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                       <div class="form-actions">
+    <button type="submit" class="btn-primary" id="tombolSimpanAnggaran">
+        + Simpan Anggaran
+    </button>
+
+    <button type="button" class="btn-secondary" id="batalEditAnggaran" hidden>
+        Batal Edit
+    </button>
+</div>
+                    </form>
+
+                </div>
+
+                <div class="section-heading section-heading-spaced">
+                    <div>
+                        <span class="section-eyebrow">BUDGET OVERVIEW</span>
+                        <h2>Daftar Anggaran</h2>
+                        <p>Pantau penggunaan anggaran setiap kategori.</p>
+                    </div>
+                </div>
+
+                <div id="daftarAnggaran" class="budget-grid">
+                    <div class="budget-empty">
+                        <span>◫</span>
+                        <h4>Memuat anggaran...</h4>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- LAPORAN -->
+            <section id="laporan" class="content-section">
+
+                <div class="page-heading">
+                    <span class="section-eyebrow">FINANCIAL REPORT</span>
+                    <h1>Laporan Keuangan</h1>
+                    <p>Evaluasi pemasukan dan pengeluaran berdasarkan periode.</p>
+                </div>
+
+                <div class="panel report-filter-panel">
+                    <div class="form-group">
+                        <label for="bulanLaporan">Pilih Periode Laporan</label>
+                        <input type="month" id="bulanLaporan">
+                    </div>
+                </div>
+
+                <div class="report-grid">
+
+                    <article class="report-card report-income">
+                        <span class="report-card-icon">↙</span>
+                        <small>Total Pemasukan</small>
+                        <h2 id="laporanPemasukan">Rp 0</h2>
+                    </article>
+
+                    <article class="report-card report-expense">
+                        <span class="report-card-icon">↗</span>
+                        <small>Total Pengeluaran</small>
+                        <h2 id="laporanPengeluaran">Rp 0</h2>
+                    </article>
+
+                    <article class="report-card report-balance">
+                        <span class="report-card-icon">◈</span>
+                        <small>Selisih Keuangan</small>
+                        <h2 id="laporanSaldo">Rp 0</h2>
+                    </article>
+
+                </div>
+
+                <div class="panel largest-category-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Kategori Pengeluaran Terbesar</h2>
+                            <p>Kategori dengan pengeluaran tertinggi pada periode terpilih.</p>
+                        </div>
+                        <div class="panel-heading-icon">⌁</div>
+                    </div>
+
+                    <div id="kategoriTerbesar">
+                        <p>Belum ada pengeluaran pada bulan ini.</p>
+                    </div>
+                </div>
+
+                <div class="report-download">
+                    <div>
+                        <h3>Unduh Laporan</h3>
+                        <p>Simpan laporan keuangan dalam format PDF.</p>
+                    </div>
+
+                    <button type="button" id="downloadPDF" class="btn-primary">
+                        ↓ Download PDF
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- GRAFIK -->
+            <section id="grafik" class="content-section">
+
+                <div class="page-heading">
+                    <span class="section-eyebrow">FINANCIAL ANALYTICS</span>
+                    <h1>Analisis Keuangan</h1>
+                    <p>Visualisasi perbandingan total pemasukan dan pengeluaran.</p>
+                </div>
+
+                <div class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Komposisi Keuangan</h2>
+                            <p>Perbandingan seluruh transaksi yang tercatat.</p>
+                        </div>
+                        <span class="chart-live-indicator">● LIVE DATA</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="grafikKeuangan"></canvas>
+                    </div>
+
+                    <div class="chart-note">
+                        <span>●</span>
+                        Grafik diperbarui berdasarkan data transaksi Supabase.
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- RIWAYAT -->
+            <section id="riwayat" class="content-section">
+
+                <div class="page-heading">
+                    <span class="section-eyebrow">TRANSACTION HISTORY</span>
+                    <h1>Riwayat Transaksi</h1>
+                    <p>Cari, filter, dan ekspor seluruh catatan keuanganmu.</p>
+                </div>
+
+                <div class="panel history-panel">
+
+                    <div class="panel-heading history-heading">
+                        <div>
+                            <h2>Semua Transaksi</h2>
+                            <p>Daftar transaksi dari akun kamu.</p>
+                        </div>
+
+                        <button type="button" id="exportExcel" class="btn-export">
+                            ↓ Export Excel
+                        </button>
+                    </div>
+
+                    <div class="filter-grid">
+
+                        <div class="form-group search-group">
+                            <label for="cariTransaksi">Cari Transaksi</label>
+                            <input
+                                type="search"
+                                id="cariTransaksi"
+                                placeholder="Cari nama transaksi..."
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterKategori">Kategori</label>
+                            <select id="filterKategori">
+                                <option value="">Semua Kategori</option>
+                                <option value="Gaji">Gaji</option>
+                                <option value="Bisnis">Bisnis</option>
+                                <option value="Investasi">Investasi</option>
+                                <option value="Makanan">Makanan</option>
+                                <option value="Transportasi">Transportasi</option>
+                                <option value="Belanja">Belanja</option>
+                                <option value="Pendidikan">Pendidikan</option>
+                                <option value="Tagihan">Tagihan</option>
+                                <option value="Hiburan">Hiburan</option>
+                                <option value="Kesehatan">Kesehatan</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filterJenis">Jenis Transaksi</label>
+                            <select id="filterJenis">
+                                <option value="">Semua Jenis</option>
+                                <option value="pemasukan">Pemasukan</option>
+                                <option value="pengeluaran">Pengeluaran</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-reset">
+                            <button type="button" id="resetFilter" class="btn-secondary">
+                                Reset Filter
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Transaksi</th>
+                                    <th>Jenis</th>
+                                    <th>Kategori</th>
+                                    <th>Tanggal</th>
+                                    <th>Jumlah</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="daftarTransaksi">
+                                <tr>
+                                    <td colspan="6" class="empty">
+                                        Memuat transaksi...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+<!-- TENTANG APLIKASI -->
+<section id="tentang" class="content-section">
+
+    <div class="page-heading">
+        <span class="section-eyebrow">ABOUT FINTRACK</span>
+        <h1>Tentang Finance Tracker</h1>
+        <p>Kenali aplikasi yang membantu mengelola keuanganmu.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>FinTrack</h2>
+                <p>Personal Finance Management</p>
+            </div>
+        </div>
+
+        <p>
+            Finance Tracker adalah aplikasi pengelolaan keuangan
+            pribadi yang membantu pengguna mencatat pemasukan,
+            pengeluaran, mengatur anggaran, dan memantau kondisi
+            keuangan secara lebih terstruktur.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>Fitur Utama</h2>
+
+        <ul>
+            <li>Dashboard ringkasan keuangan.</li>
+            <li>Pencatatan pemasukan dan pengeluaran.</li>
+            <li>Pengelolaan anggaran bulanan.</li>
+            <li>Riwayat dan pencarian transaksi.</li>
+            <li>Analisis keuangan melalui grafik.</li>
+            <li>Ekspor laporan ke Excel dan PDF.</li>
+            <li>Login dan pengelolaan akun pengguna.</li>
+            <li>Penyimpanan data menggunakan Supabase.</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h2>Informasi Aplikasi</h2>
+
+        <p><strong>Nama:</strong> Finance Tracker</p>
+        <p><strong>Versi:</strong> 1.0.0</p>
+        <p><strong>Platform:</strong> Web Application</p>
+        <p><strong>Database:</strong> Supabase</p>
+        <p><strong>Status:</strong> Pengembangan aktif</p>
+    </div>
+
+</section>
+
+        </div>
+
+        <!-- NOTIFICATION POPUP -->
+<div id="notificationContainer" class="notification-container"
+     aria-live="polite" aria-atomic="true"></div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div>
+                <strong>FinTrack</strong>
+                <span>Personal Finance Management</span>
+            </div>
+
+            <p>© 2026 Finance Tracker. Kelola keuangan dengan lebih cerdas.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
