@@ -495,7 +495,8 @@
         window.SUPABASE_CONFIG.key
     );
 
-    let mode = "login";
+    const parameterURL = new URLSearchParams(window.location.search);
+let mode = parameterURL.get("mode") === "daftar" ? "daftar" : "login";
 
     function tampilkanNotifikasi(pesanTeks, jenis = "info") {
         const container = document.getElementById("notificationContainer");
@@ -683,6 +684,7 @@
             tombolAuth.disabled = false;
         }
     });
+    ubahMode(mode);
 </script>
 
 </body>
